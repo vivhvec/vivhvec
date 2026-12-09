@@ -878,6 +878,7 @@ const chapters = [
  }
 ];
 
+
 const storageKey = "vivhvec-life-v2";
 
 let data = JSON.parse(JSON.stringify(PUBLIC_DATA));
@@ -885,9 +886,16 @@ let data = JSON.parse(JSON.stringify(PUBLIC_DATA));
 try{
  const saved=localStorage.getItem(storageKey);
  if(saved){
-  data=JSON.parse(saved);
+  const local = JSON.parse(saved);
+  for(const id of Object.keys(local)){
+    data[id] = {
+      ...local[id],
+      ...data[id]
+    };
+  }
  }
 }catch(e){}
+
 
 if(!data.details)data.details={};
 
