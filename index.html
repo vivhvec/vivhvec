@@ -1,1 +1,252 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>VIVHVEC | My Life Journey</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0f172a;
+ color:#f8fafc;
+}
+header{
+ padding:40px 20px;
+ text-align:center;
+ background:linear-gradient(135deg,#172554,#0f172a);
+}
+h1{
+ color:#e8c77d;
+ letter-spacing:5px;
+ font-size:36px;
+ margin:10px 0;
+}
+p{line-height:1.6;color:#cbd5e1}
+main{max-width:900px;margin:auto;padding:16px}
+.intro{text-align:center;padding:12px}
+details{
+ background:#1e293b;
+ border:1px solid #334155;
+ border-radius:15px;
+ margin-bottom:14px;
+ padding:18px;
+}
+summary{
+ font-size:18px;
+ font-weight:bold;
+ cursor:pointer;
+ color:#e8c77d;
+}
+.item{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ padding:12px 0;
+ border-bottom:1px solid #334155;
+}
+.item span:last-child{
+ color:#94a3b8;
+ text-align:right;
+}
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:20px 0;
+}
+.stat{
+ background:#1e293b;
+ padding:20px 10px;
+ border-radius:14px;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ color:#e8c77d;
+ font-size:25px;
+ margin-top:10px;
+}
+footer{
+ text-align:center;
+ padding:30px;
+ color:#94a3b8;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VIVHVEC</h1>
+<p>My Life. My Journey. My Lessons.</p>
+</header>
+
+<main>
+
+<div class="intro">
+<h2>Welcome to My Life</h2>
+<p>A record of my education, career,
+financial journey, achievements,
+mistakes and lessons for others.</p>
+</div>
+
+<div class="stats">
+<div class="stat">
+Education Expenses
+<strong>—</strong>
+</div>
+<div class="stat">
+Total Earnings
+<strong>—</strong>
+</div>
+<div class="stat">
+Outstanding Loan
+<strong>—</strong>
+</div>
+<div class="stat">
+Total Savings
+<strong>—</strong>
+</div>
+</div>
+
+<div id="sections"></div>
+
+</main>
+
+<footer>
+VIVHVEC © 2026
+<br>
+Every decision has a lesson.
+</footer>
+
+<script>
+const data = [
+{
+ title:"👤 My Details",
+ fields:["Name","Date of Birth","Hometown",
+ "About Me","Ambition"]
+},
+{
+ title:"📚 10th Class",
+ fields:["School Name","Place","Start Date",
+ "End Date","Marks","Percentage","Amount Spent"]
+},
+{
+ title:"📖 Intermediate",
+ fields:["College","Place","Group","Start Date",
+ "End Date","Marks","Percentage","Amount Spent"]
+},
+{
+ title:"📝 Long-Term Coaching",
+ fields:["Institute","Place","Duration",
+ "Exam","Rank","Marks","Amount Spent",
+ "Experience"]
+},
+{
+ title:"🎓 Graduation",
+ fields:["College","University","Course",
+ "Start Date","End Date","CGPA",
+ "Total Fees","Other Expenses"]
+},
+{
+ title:"💼 Job",
+ fields:["Company","Designation","Location",
+ "Joining Date","Leaving Date",
+ "Monthly Salary","Total Earnings",
+ "Total Savings","Experience"]
+},
+{
+ title:"🌍 Master's",
+ fields:["Country","University","Course",
+ "Start Date","End Date","Tuition Fees",
+ "Living Expenses","Semester Marks",
+ "CGPA","Total Amount Spent"]
+},
+{
+ title:"💰 Part-Time Jobs",
+ fields:["Company","Job Role","Hourly Pay",
+ "Working Hours","Start Date","End Date",
+ "Total Income","Total Savings"]
+},
+{
+ title:"🏦 Education Loan",
+ fields:["Bank","Loan Amount","Interest Rate",
+ "Loan Start Date","Repayment Date",
+ "Monthly EMI","Interest Paid",
+ "Outstanding Balance"]
+},
+{
+ title:"📊 Financial Journey",
+ fields:["Total Education Expenses",
+ "Total Job Income","Part-Time Income",
+ "Total Living Expenses","Total Interest",
+ "Total Savings","Net Financial Position"]
+},
+{
+ title:"🏆 Achievements",
+ fields:["Academic Achievements",
+ "Career Achievements","Certificates",
+ "Personal Milestones"]
+},
+{
+ title:"⚠️ My Mistakes",
+ fields:["Mistakes I Made","Money I Lost",
+ "Wrong Decisions","What I Learned",
+ "What Others Should Avoid"]
+},
+{
+ title:"💡 Life Lessons",
+ fields:["Education Advice","Career Advice",
+ "Financial Advice","Personal Advice",
+ "Message to Students"]
+},
+{
+ title:"🎯 Future Goals",
+ fields:["Career Goals","Financial Goals",
+ "Personal Goals","Dreams"]
+},
+{
+ title:"🗓️ Life Timeline",
+ fields:["Childhood","School Life",
+ "Intermediate Life","Graduation Life",
+ "Job Journey","Master's Journey",
+ "Present Life"]
+}
+];
+
+const container =
+document.getElementById("sections");
+
+data.forEach(section=>{
+ const details=document.createElement("details");
+ const summary=document.createElement("summary");
+ summary.textContent=section.title;
+ details.appendChild(summary);
+
+ section.fields.forEach(field=>{
+ const row=document.createElement("div");
+ row.className="item";
+
+ const label=document.createElement("span");
+ label.textContent=field;
+
+ const value=document.createElement("span");
+ value.textContent="Not added";
+
+ row.appendChild(label);
+ row.appendChild(value);
+ details.appendChild(row);
+ });
+
+ container.appendChild(details);
+});
+</script>
+
+</body>
+</html>
+
