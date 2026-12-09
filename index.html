@@ -4,249 +4,1188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#050816">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>VIVHVEC | My Life Journey</title>
+<title>VIVHVEC | The Life Universe</title>
+
 <style>
+:root{
+ --bg:#050816;
+ --gold:#f5d58b;
+ --purple:#9d7cff;
+ --blue:#55d8ff;
+ --muted:#a4afc9;
+ --glass:rgba(22,30,55,.78);
+}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
  margin:0;
- font-family:Arial,sans-serif;
- background:#0f172a;
- color:#f8fafc;
+ background:var(--bg);
+ color:#fff;
+ font-family:-apple-system,BlinkMacSystemFont,
+ "Segoe UI",sans-serif;
+ padding-bottom:100px;
+}
+button,input,textarea,select{
+ font:inherit;
+}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{
+ outline:2px solid var(--blue);
+ outline-offset:4px;
+}
+#stars{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(ellipse at 20% 20%,#251347,transparent 50%),
+ radial-gradient(ellipse at 90% 70%,#102e4a,transparent 50%),
+ #050816;
+}
+.star{
+ position:absolute;
+ background:white;
+ border-radius:50%;
+ animation:twinkle 4s infinite alternate;
+}
+@keyframes twinkle{
+ from{opacity:.15}
+ to{opacity:.95}
 }
 header{
- padding:40px 20px;
+ position:sticky;
+ top:0;
+ z-index:20;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:16px 20px;
+ background:rgba(5,8,22,.85);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid #ffffff12;
+}
+.logo{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:20px;
+ font-weight:800;
+}
+.version{
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--muted);
+}
+.hero{
  text-align:center;
- background:linear-gradient(135deg,#172554,#0f172a);
+ padding:36px 16px 25px;
+}
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+ text-transform:uppercase;
 }
 h1{
- color:#e8c77d;
- letter-spacing:5px;
- font-size:36px;
- margin:10px 0;
+ font-size:clamp(36px,10vw,72px);
+ line-height:1.05;
+ margin:18px 0;
+ letter-spacing:-2px;
+ background:linear-gradient(120deg,#fff,#f5d58b,#9d7cff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
 }
-p{line-height:1.6;color:#cbd5e1}
-main{max-width:900px;margin:auto;padding:16px}
-.intro{text-align:center;padding:12px}
-details{
- background:#1e293b;
- border:1px solid #334155;
- border-radius:15px;
- margin-bottom:14px;
- padding:18px;
+h2{font-size:25px}
+h3{color:var(--gold)}
+p{
+ color:var(--muted);
+ line-height:1.7;
 }
-summary{
- font-size:18px;
- font-weight:bold;
- cursor:pointer;
- color:#e8c77d;
+.name{
+ color:white;
+ font-size:14px;
+ letter-spacing:3px;
+ font-weight:600;
 }
-.item{
- display:flex;
- justify-content:space-between;
- gap:15px;
- padding:12px 0;
- border-bottom:1px solid #334155;
+.universe{
+ width:min(94vw,420px);
+ aspect-ratio:1;
+ position:relative;
+ margin:10px auto 25px;
 }
-.item span:last-child{
- color:#94a3b8;
- text-align:right;
+.orbit{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ border:1px dashed #f5d58b35;
+ border-radius:50%;
+ pointer-events:none;
 }
-.stats{
+.o1{width:42%;height:42%}
+.o2{width:68%;height:68%}
+.o3{width:92%;height:92%}
+.sun{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:25%;
+ aspect-ratio:1;
+ border-radius:50%;
+ border:1px solid #f5d58b;
+ background:radial-gradient(circle at 30% 30%,
+ #fff1b7,#b77b28 45%,#36254d 80%);
+ box-shadow:0 0 45px #f5d58b66;
  display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin:20px 0;
+ place-items:center;
+ font-size:40px;
+ color:white;
+ font-weight:800;
+ animation:pulse 4s infinite alternate;
 }
-.stat{
- background:#1e293b;
- padding:20px 10px;
- border-radius:14px;
+@keyframes pulse{
+ to{box-shadow:0 0 65px #f5d58b99}
+}
+.planet{
+ position:absolute;
+ transform:translate(-50%,-50%);
+ border:0;
+ background:transparent;
+ color:white;
+ padding:0;
  text-align:center;
+ z-index:2;
+}
+.planet-ball{
+ width:48px;
+ height:48px;
+ margin:auto;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ font-size:22px;
+ background:radial-gradient(circle at 30% 25%,
+ white,var(--planet) 35%,#10152d 85%);
+ box-shadow:0 0 22px var(--planet);
+ transition:transform .3s;
+}
+.planet:hover .planet-ball{
+ transform:scale(1.16);
+}
+.planet-label{
+ display:block;
+ font-size:10px;
+ margin-top:8px;
+ letter-spacing:.6px;
+}
+main{
+ max-width:1000px;
+ margin:auto;
+ padding:16px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.card{
+ background:var(--glass);
+ border:1px solid #ffffff18;
+ border-radius:22px;
+ padding:20px;
+ backdrop-filter:blur(18px);
+ box-shadow:0 12px 30px #0002;
+}
+.stat small{
+ color:var(--muted);
+ font-size:11px;
 }
 .stat strong{
  display:block;
- color:#e8c77d;
- font-size:25px;
- margin-top:10px;
+ color:var(--gold);
+ font-size:clamp(18px,5vw,28px);
+ margin-top:12px;
+ overflow-wrap:anywhere;
 }
+.section-title{
+ margin:35px 0 16px;
+}
+.section-title small{
+ color:var(--gold);
+ letter-spacing:3px;
+ font-size:10px;
+}
+.chapter{
+ text-align:left;
+ color:white;
+ width:100%;
+ min-height:140px;
+ transition:transform .25s,border-color .25s;
+}
+.chapter:hover{
+ transform:translateY(-4px);
+ border-color:var(--gold);
+}
+.chapter-icon{font-size:28px}
+.chapter h3{
+ margin:15px 0 6px;
+ font-size:16px;
+}
+.chapter p{
+ margin:0;
+ font-size:12px;
+}
+.gold-button{
+ display:block;
+ width:100%;
+ border:0;
+ border-radius:14px;
+ padding:15px;
+ background:linear-gradient(120deg,#f9e5ad,#d7a84f);
+ color:#101322;
+ font-weight:700;
+ margin:12px 0;
+}
+.outline-button{
+ display:block;
+ width:100%;
+ border:1px solid #ffffff35;
+ border-radius:14px;
+ padding:13px;
+ background:#ffffff08;
+ color:white;
+ margin:10px 0;
+}
+.view{display:none}
+.view.active{
+ display:block;
+ animation:appear .4s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.back{
+ background:transparent;
+ border:0;
+ color:var(--gold);
+ padding:10px 0;
+}
+.field{
+ padding:15px 0;
+ border-bottom:1px solid #ffffff12;
+}
+.field label{
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:7px;
+}
+.field-value{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ line-height:1.6;
+}
+input,textarea,select{
+ width:100%;
+ background:#090f22;
+ border:1px solid #ffffff25;
+ border-radius:12px;
+ color:white;
+ padding:13px;
+ font-size:16px;
+}
+textarea{
+ min-height:90px;
+ resize:vertical;
+}
+.notice{
+ font-size:12px;
+ line-height:1.7;
+ color:var(--muted);
+ border-left:2px solid var(--gold);
+ padding:10px 14px;
+ margin:15px 0;
+}
+.timeline{
+ border-left:2px solid #f5d58b55;
+ margin:20px 0 20px 10px;
+ padding-left:20px;
+}
+.event{
+ position:relative;
+ margin-bottom:18px;
+}
+.event:before{
+ content:"";
+ position:absolute;
+ left:-28px;
+ top:24px;
+ width:12px;
+ height:12px;
+ background:var(--gold);
+ border-radius:50%;
+ box-shadow:0 0 15px var(--gold);
+}
+.bar-track{
+ height:10px;
+ border-radius:20px;
+ background:#ffffff12;
+ overflow:hidden;
+ margin:8px 0 20px;
+}
+.bar-fill{
+ height:100%;
+ border-radius:20px;
+ background:linear-gradient(90deg,#8066ef,#55d8ff);
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:30;
+ display:flex;
+ justify-content:space-around;
+ padding:12px 4px max(14px,env(safe-area-inset-bottom));
+ background:rgba(5,8,22,.94);
+ backdrop-filter:blur(20px);
+ border-top:1px solid #ffffff18;
+}
+nav button{
+ border:0;
+ background:none;
+ color:var(--muted);
+ font-size:10px;
+ min-width:55px;
+}
+nav button span{
+ display:block;
+ font-size:23px;
+ margin-bottom:5px;
+}
+nav button.selected{color:var(--gold)}
 footer{
  text-align:center;
- padding:30px;
- color:#94a3b8;
- font-size:13px;
+ padding:40px 15px;
+ font-size:11px;
+ color:var(--muted);
+ letter-spacing:2px;
+}
+@media(min-width:700px){
+ .chapters{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
+
 <body>
 
+<div id="stars" aria-hidden="true"></div>
+
 <header>
-<h1>VIVHVEC</h1>
-<p>My Life. My Journey. My Lessons.</p>
+ <div>
+  <div class="logo">VIVHVEC</div>
+  <div class="version">THE LIFE UNIVERSE</div>
+ </div>
+ <button class="back" onclick="openEditor()">
+  ⚙ Edit
+ </button>
 </header>
 
 <main>
 
-<div class="intro">
-<h2>Welcome to My Life</h2>
-<p>A record of my education, career,
-financial journey, achievements,
-mistakes and lessons for others.</p>
+<section id="home" class="view active">
+
+<div class="hero">
+ <div class="eyebrow">A life beyond numbers</div>
+ <h1>One Life.<br>Infinite Lessons.</h1>
+ <div class="name">YASASWI VIVEK AKULA</div>
+ <p>Not just where I reached.<br>
+ What it took to get there.</p>
 </div>
 
-<div class="stats">
-<div class="stat">
-Education Expenses
-<strong>—</strong>
-</div>
-<div class="stat">
-Total Earnings
-<strong>—</strong>
-</div>
-<div class="stat">
-Outstanding Loan
-<strong>—</strong>
-</div>
-<div class="stat">
-Total Savings
-<strong>—</strong>
-</div>
+<div class="universe">
+ <div class="orbit o1"></div>
+ <div class="orbit o2"></div>
+ <div class="orbit o3"></div>
+ <div class="sun">V</div>
+
+ <button class="planet"
+ style="left:50%;top:7%;--planet:#55d8ff"
+ onclick="openChapter('details')">
+ <span class="planet-ball">👤</span>
+ <span class="planet-label">ME</span>
+ </button>
+
+ <button class="planet"
+ style="left:87%;top:27%;--planet:#9d7cff"
+ onclick="openChapter('school')">
+ <span class="planet-ball">🎓</span>
+ <span class="planet-label">EDUCATION</span>
+ </button>
+
+ <button class="planet"
+ style="left:88%;top:69%;--planet:#eab55b"
+ onclick="openChapter('job')">
+ <span class="planet-ball">💼</span>
+ <span class="planet-label">CAREER</span>
+ </button>
+
+ <button class="planet"
+ style="left:50%;top:91%;--planet:#36d6b2"
+ onclick="openChapter('masters')">
+ <span class="planet-ball">🌍</span>
+ <span class="planet-label">MASTER'S</span>
+ </button>
+
+ <button class="planet"
+ style="left:12%;top:69%;--planet:#e987bd"
+ onclick="showFinance()">
+ <span class="planet-ball">₹</span>
+ <span class="planet-label">MONEY</span>
+ </button>
+
+ <button class="planet"
+ style="left:13%;top:27%;--planet:#f19c67"
+ onclick="openChapter('mistakes')">
+ <span class="planet-ball">💡</span>
+ <span class="planet-label">LESSONS</span>
+ </button>
 </div>
 
-<div id="sections"></div>
+<p style="text-align:center;font-size:12px">
+ Tap a planet to explore my life
+</p>
+
+<div class="grid" id="homeStats"></div>
+
+<div class="section-title">
+ <small>THE CHAPTERS</small>
+ <h2>Explore my universe</h2>
+</div>
+
+<div id="chapterGrid" class="grid chapters"></div>
+
+<button class="gold-button"
+ onclick="showTimeline()">
+ Enter the Time Machine →
+</button>
+
+<footer>
+ VIVHVEC · EST. 2026<br><br>
+ EVERY DECISION HAS A LESSON
+</footer>
+
+</section>
+
+<section id="chapterView" class="view">
+ <button class="back" onclick="show('home')">
+ ← Back to Universe
+ </button>
+ <div id="chapterContent"></div>
+</section>
+
+<section id="finance" class="view">
+ <div class="section-title">
+ <small>THE FINANCIAL REALITY</small>
+ <h2>Money DNA</h2>
+ <p>What I invested. What I earned.
+ What I still owe.</p>
+ </div>
+
+ <div id="financeStats" class="grid"></div>
+
+ <div class="card" style="margin-top:16px">
+ <h3>Income vs Education Investment</h3>
+ <div id="moneyBars"></div>
+ </div>
+
+ <div class="card" style="margin-top:16px">
+ <div class="eyebrow">Interactive tool</div>
+ <h2>Loan Simulator</h2>
+
+ <div class="field">
+ <label>Loan amount (₹)</label>
+ <input id="principal" type="number"
+ min="0" value="1000000">
+ </div>
+
+ <div class="field">
+ <label>Annual interest rate (%)</label>
+ <input id="rate" type="number"
+ min="0" step="0.1" value="10">
+ </div>
+
+ <div class="field">
+ <label>Repayment period (years)</label>
+ <input id="years" type="number"
+ min="0.1" step="0.1" value="10">
+ </div>
+
+ <button class="gold-button"
+ onclick="calculateEMI()">
+ Calculate EMI
+ </button>
+
+ <div id="emiResult" aria-live="polite"></div>
+
+ <p class="notice">
+ Illustrative calculator for a fixed-rate
+ reducing-balance loan. Actual bank charges,
+ moratorium interest and variable rates may differ.
+ </p>
+ </div>
+</section>
+
+<section id="timelineView" class="view">
+ <div class="section-title">
+ <small>THE TIME MACHINE</small>
+ <h2>My Life Journey</h2>
+ <p>Every chapter shaped the person I am today.</p>
+ </div>
+ <div id="timelineContent" class="timeline"></div>
+</section>
+
+<section id="editor" class="view">
+ <button class="back" onclick="show('home')">
+ ← Back to Universe
+ </button>
+ <h2>Life Studio</h2>
+ <p>Edit your life information.</p>
+
+ <div class="notice">
+ This editor saves drafts only in this browser.
+ It is not a password-protected private database.
+ Visitors cannot change your published website.
+ Never enter passwords, account numbers or
+ confidential documents here.
+ </div>
+
+ <div class="card">
+ <label for="editSection">Select life chapter</label>
+ <select id="editSection"
+ onchange="renderEditor()"></select>
+
+ <div id="editFields"></div>
+
+ <button class="gold-button"
+ onclick="saveChapter()">
+ Save to this device
+ </button>
+
+ <p id="saveStatus" aria-live="polite"></p>
+ </div>
+
+ <div class="card" style="margin-top:16px">
+ <h3>Backup & Publishing</h3>
+ <p>Export your saved data for backup or
+ publication through GitHub.</p>
+
+ <button class="outline-button"
+ onclick="exportData()">
+ Generate data backup
+ </button>
+
+ <textarea id="exportBox"
+ placeholder="Your exported data appears here">
+ </textarea>
+
+ <button class="outline-button"
+ onclick="copyData()">
+ Copy backup data
+ </button>
+
+ <button class="outline-button"
+ onclick="importData()">
+ Import data from box
+ </button>
+
+ <p class="notice">
+ Review exported data before publishing.
+ Publishing requires updating the PUBLIC_DATA
+ section of index.html in GitHub.
+ </p>
+ </div>
+</section>
 
 </main>
 
-<footer>
-VIVHVEC © 2026
-<br>
-Every decision has a lesson.
-</footer>
+<nav>
+ <button id="nav-home" class="selected"
+ onclick="show('home')">
+ <span>✧</span>Universe
+ </button>
+ <button id="nav-timelineView"
+ onclick="showTimeline()">
+ <span>◷</span>Journey
+ </button>
+ <button id="nav-finance"
+ onclick="showFinance()">
+ <span>₹</span>Money
+ </button>
+ <button id="nav-chapterView"
+ onclick="openChapter('mistakes')">
+ <span>✦</span>Lessons
+ </button>
+</nav>
 
 <script>
-const data = [
-{
- title:"👤 My Details",
- fields:["Name","Date of Birth","Hometown",
- "About Me","Ambition"]
-},
-{
- title:"📚 10th Class",
- fields:["School Name","Place","Start Date",
- "End Date","Marks","Percentage","Amount Spent"]
-},
-{
- title:"📖 Intermediate",
+
+/* PUBLISHED LIFE INFORMATION.
+Replace this empty object with reviewed
+public data when you are ready. */
+
+const PUBLIC_DATA = {};
+
+/* Life chapters and editable fields */
+
+const chapters = [
+ {
+ id:"details",icon:"👤",
+ title:"The Human Behind It All",
+ subtitle:"Who I am and where I come from",
+ fields:["Name","Hometown","Birth Year",
+ "About Me","Family Background","Ambition"]
+ },
+ {
+ id:"school",icon:"📚",
+ title:"10th Class",
+ subtitle:"The beginning of my academic journey",
+ fields:["School","Place","Start Date","End Date",
+ "Marks Obtained","Maximum Marks","Percentage",
+ "Amount Spent (INR)","Experience","Lesson"]
+ },
+ {
+ id:"inter",icon:"📖",
+ title:"Intermediate",
+ subtitle:"The choices that shaped my future",
  fields:["College","Place","Group","Start Date",
- "End Date","Marks","Percentage","Amount Spent"]
-},
-{
- title:"📝 Long-Term Coaching",
- fields:["Institute","Place","Duration",
- "Exam","Rank","Marks","Amount Spent",
- "Experience"]
-},
-{
- title:"🎓 Graduation",
- fields:["College","University","Course",
+ "End Date","Marks Obtained","Maximum Marks",
+ "Percentage","Amount Spent (INR)","Lesson"]
+ },
+ {
+ id:"longterm",icon:"🎯",
+ title:"Long-Term Coaching",
+ subtitle:"A chapter of preparation and perseverance",
+ fields:["Institute","Place","Exam","Start Date",
+ "End Date","Marks","Rank",
+ "Amount Spent (INR)","Experience","Lesson"]
+ },
+ {
+ id:"degree",icon:"🎓",
+ title:"Graduation",
+ subtitle:"Knowledge, growth and independence",
+ fields:["College","University","Place","Course",
  "Start Date","End Date","CGPA",
- "Total Fees","Other Expenses"]
-},
-{
- title:"💼 Job",
+ "Amount Spent (INR)","Achievements","Lesson"]
+ },
+ {
+ id:"job",icon:"💼",
+ title:"Career Journey",
+ subtitle:"My professional life and earnings",
  fields:["Company","Designation","Location",
- "Joining Date","Leaving Date",
- "Monthly Salary","Total Earnings",
- "Total Savings","Experience"]
-},
-{
- title:"🌍 Master's",
+ "Start Date","End Date","Monthly Salary (INR)",
+ "Total Income (INR)","Total Savings (INR)",
+ "Other Jobs","Experience","Lesson"]
+ },
+ {
+ id:"masters",icon:"🌍",
+ title:"Master's Reality",
+ subtitle:"The real cost of studying abroad",
  fields:["Country","University","Course",
- "Start Date","End Date","Tuition Fees",
- "Living Expenses","Semester Marks",
- "CGPA","Total Amount Spent"]
-},
-{
- title:"💰 Part-Time Jobs",
- fields:["Company","Job Role","Hourly Pay",
- "Working Hours","Start Date","End Date",
- "Total Income","Total Savings"]
-},
-{
- title:"🏦 Education Loan",
- fields:["Bank","Loan Amount","Interest Rate",
- "Loan Start Date","Repayment Date",
- "Monthly EMI","Interest Paid",
- "Outstanding Balance"]
-},
-{
- title:"📊 Financial Journey",
- fields:["Total Education Expenses",
- "Total Job Income","Part-Time Income",
- "Total Living Expenses","Total Interest",
- "Total Savings","Net Financial Position"]
-},
-{
- title:"🏆 Achievements",
+ "Start Date","End Date","Semester Marks",
+ "CGPA","Tuition Fees (INR)",
+ "Living Expenses (INR)","Other Expenses (INR)",
+ "Experience","Lesson"]
+ },
+ {
+ id:"parttime",icon:"⚡",
+ title:"Part-Time Hustle",
+ subtitle:"The work behind the dream",
+ fields:["Employer","Job Role","Start Date",
+ "End Date","Original Currency",
+ "Hourly Pay (Original Currency)",
+ "Total Hours Worked","Total Income (INR)",
+ "Total Savings (INR)","Other Jobs","Lesson"]
+ },
+ {
+ id:"loan",icon:"🏦",
+ title:"The Debt Chapter",
+ subtitle:"Loans, interest and financial obligations",
+ fields:["Bank","Loan Amount (INR)",
+ "Interest Rate (%)","Start Date",
+ "Repayment Start Date","Monthly EMI (INR)",
+ "Interest Paid (INR)",
+ "Outstanding Balance (INR)","Lesson"]
+ },
+ {
+ id:"achievements",icon:"🏆",
+ title:"Hall of Achievements",
+ subtitle:"Moments worth remembering",
  fields:["Academic Achievements",
- "Career Achievements","Certificates",
- "Personal Milestones"]
-},
-{
- title:"⚠️ My Mistakes",
- fields:["Mistakes I Made","Money I Lost",
- "Wrong Decisions","What I Learned",
- "What Others Should Avoid"]
-},
-{
- title:"💡 Life Lessons",
+ "Professional Achievements","Certificates",
+ "Personal Milestones","Proudest Moment"]
+ },
+ {
+ id:"mistakes",icon:"💡",
+ title:"Mistake Museum",
+ subtitle:"My mistakes could become your lessons",
+ fields:["Mistakes I Made","Why It Happened",
+ "Consequences","Money Lost (INR)",
+ "What I Learned","What Others Should Avoid"]
+ },
+ {
+ id:"alternate",icon:"🔀",
+ title:"Alternate Path",
+ subtitle:"If I could start all over again",
+ fields:["What I Would Change",
+ "Better Education Decisions",
+ "Better Career Decisions",
+ "Better Financial Decisions",
+ "Advice to My Younger Self"]
+ },
+ {
+ id:"lessons",icon:"📜",
+ title:"The Wisdom Vault",
+ subtitle:"Everything life has taught me",
  fields:["Education Advice","Career Advice",
  "Financial Advice","Personal Advice",
- "Message to Students"]
-},
-{
- title:"🎯 Future Goals",
+ "Message to Students","Message to Parents"]
+ },
+ {
+ id:"future",icon:"🚀",
+ title:"Future Me",
+ subtitle:"The person I am becoming",
  fields:["Career Goals","Financial Goals",
- "Personal Goals","Dreams"]
-},
-{
- title:"🗓️ Life Timeline",
- fields:["Childhood","School Life",
- "Intermediate Life","Graduation Life",
- "Job Journey","Master's Journey",
- "Present Life"]
-}
+ "Personal Goals","Target Dates",
+ "Dreams","Message to My Future Self"]
+ }
 ];
 
-const container =
-document.getElementById("sections");
+const storageKey = "vivhvec-life-v2";
 
-data.forEach(section=>{
- const details=document.createElement("details");
- const summary=document.createElement("summary");
- summary.textContent=section.title;
- details.appendChild(summary);
+let data = JSON.parse(JSON.stringify(PUBLIC_DATA));
 
- section.fields.forEach(field=>{
- const row=document.createElement("div");
- row.className="item";
+try{
+ const saved=localStorage.getItem(storageKey);
+ if(saved){
+  data=JSON.parse(saved);
+ }
+}catch(e){}
 
- const label=document.createElement("span");
- label.textContent=field;
+if(!data.details)data.details={};
 
- const value=document.createElement("span");
- value.textContent="Not added";
+if(!data.details.Name){
+ data.details.Name="YASASWI VIVEK AKULA";
+}
 
- row.appendChild(label);
- row.appendChild(value);
- details.appendChild(row);
+const $=id=>document.getElementById(id);
+
+function escapeHTML(value){
+ return String(value??"").replace(
+ /[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function value(id,field){
+ return data[id]?.[field]??"";
+}
+
+function num(id,field){
+ const n=Number(value(id,field));
+ return Number.isFinite(n)&&n>=0?n:0;
+}
+
+function money(n){
+ return new Intl.NumberFormat("en-IN",{
+ style:"currency",currency:"INR",
+ maximumFractionDigits:0
+ }).format(n);
+}
+
+function known(id,field){
+ const v=value(id,field);
+ return String(v).trim()!=="" &&
+ Number.isFinite(Number(v)) &&
+ Number(v)>=0;
+}
+
+function total(pairs){
+ const entered=pairs.filter(
+ p=>known(p[0],p[1])
+ );
+ return {
+ amount:entered.reduce(
+ (sum,p)=>sum+num(p[0],p[1]),0),
+ count:entered.length,
+ complete:entered.length===pairs.length
+ };
+}
+
+function totals(){
+ return {
+ education:total([
+ ["school","Amount Spent (INR)"],
+ ["inter","Amount Spent (INR)"],
+ ["longterm","Amount Spent (INR)"],
+ ["degree","Amount Spent (INR)"],
+ ["masters","Tuition Fees (INR)"],
+ ["masters","Living Expenses (INR)"],
+ ["masters","Other Expenses (INR)"]
+ ]),
+ income:total([
+ ["job","Total Income (INR)"],
+ ["parttime","Total Income (INR)"]
+ ]),
+ debt:total([
+ ["loan","Outstanding Balance (INR)"]
+ ]),
+ savings:total([
+ ["job","Total Savings (INR)"],
+ ["parttime","Total Savings (INR)"]
+ ])
+ };
+}
+
+function stat(label,t){
+ const amount=t.count?money(t.amount):"—";
+ const note=t.count&&!t.complete
+ ?"Partial data":"";
+ return `<div class="card stat">
+ <small>${label}</small>
+ <strong>${amount}</strong>
+ <small>${note}</small></div>`;
+}
+
+function renderStats(){
+ const t=totals();
+ const html=
+ stat("Education & Living Costs",t.education)+
+ stat("Total Recorded Earnings",t.income)+
+ stat("Outstanding Loan",t.debt)+
+ stat("Recorded Savings",t.savings);
+ $("homeStats").innerHTML=html;
+ $("financeStats").innerHTML=html;
+
+ const max=Math.max(
+ t.education.amount,t.income.amount,1);
+
+ $("moneyBars").innerHTML=[
+ ["Education investment",t.education],
+ ["Recorded income",t.income]
+ ].map(([label,v])=>`
+ <small>${label}: ${v.count?money(v.amount):"—"}</small>
+ <div class="bar-track">
+ <div class="bar-fill"
+ style="width:${v.amount/max*100}%">
+ </div></div>`).join("");
+}
+
+function show(id){
+ document.querySelectorAll(".view")
+ .forEach(v=>v.classList.remove("active"));
+ $(id).classList.add("active");
+
+ document.querySelectorAll("nav button")
+ .forEach(b=>b.classList.remove("selected"));
+
+ const nav=$("nav-"+id);
+ if(nav)nav.classList.add("selected");
+
+ window.scrollTo(0,0);
+}
+
+function renderHome(){
+ $("chapterGrid").innerHTML=chapters.map(
+ c=>`<button class="card chapter"
+ onclick="openChapter('${c.id}')">
+ <div class="chapter-icon">${c.icon}</div>
+ <h3>${c.title}</h3>
+ <p>${c.subtitle}</p>
+ </button>`
+ ).join("");
+ renderStats();
+}
+
+function openChapter(id){
+ const c=chapters.find(x=>x.id===id);
+ if(!c)return;
+
+ $("chapterContent").innerHTML=`
+ <div class="hero">
+ <div style="font-size:52px">${c.icon}</div>
+ <div class="eyebrow">My Life Chapter</div>
+ <h2>${c.title}</h2>
+ <p>${c.subtitle}</p>
+ </div>
+ <div class="card">
+ ${c.fields.map(f=>`
+ <div class="field">
+ <label>${escapeHTML(f)}</label>
+ <div class="field-value">
+ ${escapeHTML(value(id,f)||"Not added yet")}
+ </div></div>`).join("")}
+ </div>
+ <button class="outline-button"
+ onclick="openEditor('${id}')">
+ Edit this chapter
+ </button>`;
+ show("chapterView");
+}
+
+function showFinance(){
+ renderStats();
+ calculateEMI();
+ show("finance");
+}
+
+function calculateEMI(){
+ const p=Number($("principal").value);
+ const rate=Number($("rate").value);
+ const n=Math.round(
+ Number($("years").value)*12);
+ if(!Number.isFinite(p)||
+ !Number.isFinite(rate)||
+ !Number.isFinite(n)||
+ p<0||rate<0||n<1||n>1200){
+ $("emiResult").textContent=
+ "Enter a valid loan amount, rate and period.";
+ return;
+ }
+
+ const r=rate/1200;
+ const emi=r===0?p/n:
+ p*r/(1-Math.pow(1+r,-n));
+ const repayment=emi*n;
+ const interest=repayment-p;
+
+ $("emiResult").innerHTML=`
+ <div class="card stat">
+ <small>Monthly EMI</small>
+ <strong>${money(emi)}</strong>
+ </div>
+ <div class="field">
+ <label>Total Interest</label>
+ ${money(interest)}
+ </div>
+ <div class="field">
+ <label>Total Repayment</label>
+ ${money(repayment)}
+ </div>`;
+}
+
+function showTimeline(){
+ const ids=[
+ "school","inter","longterm","degree",
+ "job","masters","parttime","loan","future"
+ ];
+
+ const events=ids.map(id=>{
+ const c=chapters.find(x=>x.id===id);
+ return {c,date:value(id,"Start Date")};
  });
 
- container.appendChild(details);
-});
-</script>
+ events.sort((a,b)=>{
+ const da=Date.parse(a.date);
+ const db=Date.parse(b.date);
+ return (Number.isFinite(da)?da:Infinity)-
+ (Number.isFinite(db)?db:Infinity);
+ });
 
+ $("timelineContent").innerHTML=events.map(
+ ({c,date})=>`
+ <div class="card event">
+ <small style="color:var(--gold)">
+ ${escapeHTML(date||"Date not added")}
+ </small>
+ <h3>${c.icon} ${c.title}</h3>
+ <p>${c.subtitle}</p>
+ <button class="outline-button"
+ onclick="openChapter('${c.id}')">
+ Explore chapter →
+ </button></div>`
+ ).join("");
+
+ show("timelineView");
+}
+
+function openEditor(id){
+ $("editSection").innerHTML=chapters.map(
+ c=>`<option value="${c.id}">
+ ${c.title}</option>`
+ ).join("");
+ if(id)$("editSection").value=id;
+ renderEditor();
+ show("editor");
+}
+
+function renderEditor(){
+ const id=$("editSection").value;
+ const c=chapters.find(x=>x.id===id);
+ $("saveStatus").textContent="";
+
+ $("editFields").innerHTML=c.fields.map(
+ (f,i)=>{
+ const numeric=f.includes("(INR)")||
+ f.includes("(%)")||
+ ["Marks Obtained","Maximum Marks",
+ "Percentage","Total Hours Worked"].includes(f);
+
+ const date=f.endsWith("Date");
+
+ return `<div class="field">
+ <label for="field${i}">
+ ${escapeHTML(f)}</label>
+ ${numeric||date?
+ `<input id="field${i}"
+ type="${numeric?"number":"date"}"
+ ${numeric?'min="0" step="any"':""}
+ value="${escapeHTML(value(id,f))}">`:
+ `<textarea id="field${i}">${escapeHTML(value(id,f))}</textarea>`
+ }
+ </div>`;
+ }).join("");
+}
+
+function persist(){
+ try{
+ localStorage.setItem(
+ storageKey,JSON.stringify(data));
+ return true;
+ }catch(e){return false}
+}
+
+function saveChapter(){
+ const id=$("editSection").value;
+ const c=chapters.find(x=>x.id===id);
+
+ const next={};
+ for(let i=0;i<c.fields.length;i++){
+ const input=$("field"+i);
+ if(!input.checkValidity()){
+ input.reportValidity();
+ return;
+ }
+ next[c.fields[i]]=input.value;
+ }
+
+ if(knownValue(next["Marks Obtained"])&&
+ knownValue(next["Maximum Marks"])&&
+ Number(next["Maximum Marks"])>0){
+ if(Number(next["Marks Obtained"])>
+ Number(next["Maximum Marks"])){
+ $("saveStatus").textContent=
+ "Marks obtained cannot exceed maximum marks.";
+ return;
+ }
+ next.Percentage=(
+ Number(next["Marks Obtained"])/
+ Number(next["Maximum Marks"])*100
+ ).toFixed(2);
+ }
+
+ data[id]=next;
+ const saved=persist();
+ renderStats();
+ renderEditor();
+
+ $("saveStatus").textContent=saved?
+ "Saved on this device. Not published online.":
+ "Browser storage unavailable. Export a backup now.";
+}
+
+function knownValue(v){
+ return v!==undefined&&
+ String(v).trim()!==""&&
+ Number.isFinite(Number(v));
+}
+
+function exportData(){
+ $("exportBox").value=
+ JSON.stringify(data,null,2);
+}
+
+async function copyData(){
+ exportData();
+ try{
+ await navigator.clipboard.writeText(
+ $("exportBox").value);
+ alert("Backup copied.");
+ }catch(e){
+ $("exportBox").focus();
+ $("exportBox").select();
+ alert("Select and copy the backup text.");
+ }
+}
+
+function importData(){
+ try{
+ const imported=JSON.parse(
+ $("exportBox").value);
+ if(!imported||
+ typeof imported!=="object"||
+ Array.isArray(imported)){
+ throw new Error("Invalid data");
+ }
+
+ const clean={};
+
+ chapters.forEach(c=>{
+ clean[c.id]={};
+ c.fields.forEach(f=>{
+ const v=imported[c.id]?.[f];
+ if(typeof v==="string"||
+ typeof v==="number"){
+ clean[c.id][f]=String(v);
+ }
+ });
+ });
+
+ if(!confirm(
+ "Replace your current local draft with this backup?"
+ ))return;
+
+ data=clean;
+ const saved=persist();
+ renderEditor();
+ renderStats();
+ alert(saved?"Backup imported.":
+ "Imported for this session only.");
+ }catch(e){
+ alert("Invalid backup data.");
+ }
+}
+
+function createStars(){
+ for(let i=0;i<90;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ const size=Math.random()*2+1;
+ s.style.width=size+"px";
+ s.style.height=size+"px";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=
+ Math.random()*5+"s";
+ $("stars").appendChild(s);
+ }
+}
+
+createStars();
+renderHome();
+
+</script>
 </body>
 </html>
-
